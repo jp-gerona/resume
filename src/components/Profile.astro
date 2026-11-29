@@ -9,9 +9,8 @@ const entry = await getEntry("resume", "resume");
 if (!entry) {
   throw new Error("Missing resume content entry at src/content/resume/resume.yaml");
 }
-const { name, role, contact } = entry.data;
+const { name } = entry.data;
 const site = config.sidebar;
-const email = contact.find(item => item.href?.startsWith("mailto:"));
 const websiteHost = site.website && new URL(site.website).hostname;
 ---
 
@@ -19,8 +18,6 @@ const websiteHost = site.website && new URL(site.website).hostname;
   {site.website
     ? <a class="handle" href={site.website} title={`${name} @ ${websiteHost}`}>{site.handle}</a>
     : <p class="handle">{site.handle}</p>}
-  <p class="role">{role}</p>
-  {email && <a class="text-link email" href={email.href}>{email.text}</a>}
   <nav class="socials" aria-label="Profile links">
     {site.socials.map((social) => {
       if (!(social.icon in icons)) {
@@ -39,8 +36,8 @@ const websiteHost = site.website && new URL(site.website).hostname;
       );
     })}
     {site.website && (
-      <a href={site.website} title="Website" aria-label="Website">
-        <Icon name="globe" />
+      <a class="portfolio-link" href={site.website} title="Portfolio">
+        View portfolio
       </a>
     )}
   </nav>
@@ -54,22 +51,11 @@ const websiteHost = site.website && new URL(site.website).hostname;
     letter-spacing: -0.025em;
   }
 
-  .role {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--color-muted);
-  }
-
-  .email {
-    margin-top: 12px;
-  }
-
   .socials {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 12px;
   }
 
   .socials a {
@@ -80,5 +66,10 @@ const websiteHost = site.website && new URL(site.website).hostname;
 
   .socials a:hover {
     color: var(--color-ink);
+  }
+
+  .portfolio-link {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 </style>
