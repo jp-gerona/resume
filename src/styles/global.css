@@ -1,7 +1,16 @@
+@font-face {
+  font-family: "Departure Mono";
+  src: url("../fonts/departure-mono-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --color-base: #fbfbfb;
   --color-ink: #1d1d1f;
   --color-muted: #6e6e73;
+  --font-mono: "Departure Mono", ui-monospace, monospace;
 }
 
 *,

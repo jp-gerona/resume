@@ -14,8 +14,8 @@ export default defineConfig({
   sections: ["education", "experience", "projects", "affiliations", "skills"],
   fonts: {
     resume: "EB Garamond",
-    handle: "Crimson Pro",
-    ui: "Plus Jakarta Sans",
+    handle: "Libron",
+    ui: "System UI",
   },
   sidebar: {
     enabled: true,

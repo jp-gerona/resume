@@ -16,7 +16,8 @@ const fontCss = [
   fontFaceCss([fonts.resume, fonts.handle, fonts.ui], fontUrls),
   `:root{--font-sans:${fontStack(fonts.ui)};--font-serif:${fontStack(fonts.handle)};--font-resume:${fontStack(fonts.resume)}}`,
 ].join("\n");
-const preloadFont = fontUrls[`${fontCatalog[fonts.resume].files.normal}-latin`];
+const resumeFont = fontCatalog[fonts.resume];
+const preloadFont = fontUrls[resumeFont.file ?? `${resumeFont.files!.normal}-latin`];
 
 const entry = await getEntry("resume", "resume");
 if (!entry) {
