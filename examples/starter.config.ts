@@ -7,6 +7,7 @@ export default defineConfig({
   // Default <user>.github.io/<repo> URL: leave it commented out.
   // domain: "resume.example.com",
   lang: "en",
+  timeZone: "UTC", // timezone for the update timestamp, e.g. "Asia/Manila"
   locale: "en_US", // optional, used for og:locale
   pdfFilename: "Your-Name-Resume.pdf", // filename of the "Download PDF" link
   pages: 1, // PDF page limit, the build fails on overflow. Use "auto" for no limit.

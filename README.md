@@ -40,7 +40,7 @@ Typst can come from `brew install typst`, `cargo install typst-cli` or the [rele
 | File | What it controls |
 | --- | --- |
 | `src/content/resume/resume.yaml` | All content |
-| `resume.config.ts` | Language, PDF filename, page limit, fonts, and the sidebar (on/off, handle, website, socials) |
+| `resume.config.ts` | Language, update timezone, PDF filename, page limit, fonts, and the sidebar (on/off, handle, website, socials) |
 | `src/pages/index.astro` | Web page layout and styles |
 | `templates/resume.typ` | PDF layout |
 | `public/favicon.ico`, `public/apple-touch-icon.png`, `public/og-image.png` | Icons and social preview image, replace with your own |
@@ -48,6 +48,8 @@ Typst can come from `brew install typst`, `cargo install typst-cli` or the [rele
 `projects` and `affiliations` are optional. The PDF build fails if the content exceeds `pages` in `resume.config.ts`, which is `1` by default. Set it to a higher number, or `"auto"` for no limit.
 
 `paper` sets the PDF size (`"us-letter"` or `"a4"`) and does not affect the web page. `sections` lists the sections to show, in order. Leave one out to hide it, or write `{ id: "experience", title: "Employment" }` to rename it.
+
+Set `timeZone` in `resume.config.ts` to an IANA timezone such as `"Asia/Manila"` or `"America/New_York"`. It defaults to `"UTC"` and controls the update timestamp and the timezone shown below it.
 
 Set `sidebar.enabled: false` for a single column. The download link and update time then move below the resume.
 

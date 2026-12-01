@@ -16,6 +16,8 @@ export interface ResumeConfig {
   domain?: string;
   /** Page language, default "en". */
   lang?: string;
+  /** Timezone for the update timestamp, e.g. "Asia/Manila". Default "UTC". */
+  timeZone?: string;
   /** Optional og:locale, e.g. "en_US". */
   locale?: string;
   /** Name the browser saves the PDF as, default "resume.pdf". */
@@ -53,6 +55,7 @@ export function defineConfig(config: ResumeConfig) {
   const sidebar = { enabled: true, socials: [], ...config.sidebar };
   const resolved = {
     lang: "en",
+    timeZone: "UTC",
     pdfFilename: "resume.pdf",
     pages: 1,
     paper: "us-letter",

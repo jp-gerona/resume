@@ -6,6 +6,7 @@ export default defineConfig({
   // Default github.io/<repo> URL: delete this line.
   domain: "resume.jp-gerona.me",
   lang: "en",
+  timeZone: "Asia/Manila",
   locale: "en_PH",
   pdfFilename: "Julian-Peter-Gerona-Resume.pdf",
   pages: 1,

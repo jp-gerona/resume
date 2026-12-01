@@ -4,13 +4,17 @@ import config from "../../resume.config.ts";
 
 const updatedDate = getResumeUpdatedDate();
 const updatedLabel = new Intl.DateTimeFormat(config.lang, {
-  timeZone: "Asia/Manila",
+  timeZone: config.timeZone,
   year: "numeric",
   month: "long",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit",
 }).format(updatedDate);
+const updatedTimeZone = new Intl.DateTimeFormat("en", {
+  timeZone: config.timeZone,
+  timeZoneName: "shortOffset",
+}).formatToParts(updatedDate).find(part => part.type === "timeZoneName")?.value.replace("GMT", "UTC");
 ---
 
 <div>
@@ -18,7 +22,7 @@ const updatedLabel = new Intl.DateTimeFormat(config.lang, {
   <p class="updated">
     Updated <time datetime={updatedDate.toISOString()}>{updatedLabel}</time>
     <br />
-    Philippine Time (UTC+8)
+    {config.timeZone} ({updatedTimeZone})
   </p>
 </div>
 
